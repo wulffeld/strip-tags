@@ -1,7 +1,7 @@
 source "https://rubygems.org"
 gemspec
 
-gem "active_attr", "~> 0.15"
+gem "active_attr", "~> 0.17"
 
 group :development, :test do
   gem "rspec-rails"
