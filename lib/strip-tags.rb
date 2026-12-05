@@ -1,5 +1,6 @@
 require "active_model"
 require "action_controller"
+require "cgi"
 
 module ActiveModel::Validations::HelperMethods
   # Strips tags from model fields.
@@ -41,7 +42,7 @@ module StripTags
 
     allow_empty = options[:allow_empty]
 
-    value = ActionController::Base.helpers.strip_tags(value).gsub("&amp;", "&").gsub("&gt;", ">").gsub("&lt;", "<")
+    value = CGI.unescapeHTML(ActionController::Base.helpers.strip_tags(value))
 
     (value.blank? && !allow_empty) ? nil : value
   end
